@@ -1,0 +1,27 @@
+=== Lab 08 Specialist Swarm ===
+Thread: lab08-demo-success
+Developer model: qwen2.5-coder:1.5b
+QA model: qwen2.5-coder:1.5b
+Task: Write a Python function reverse_text(text) that returns the input string with its characters in reverse order.
+
+[Supervisor] Routed current state to Developer.
+[Developer] Produced the initial implementation draft. Python syntax parsed successfully.
+
+--- Developer draft ---
+def reverse_text(text):
+    return text[::-1]
+--- end draft ---
+
+[Supervisor] Routed current state to QA_Engineer.
+[__interrupt__] ()
+[Human-in-the-loop] QA review approved for this run (--auto-approve).
+[QA_Engineer] Approved the draft after syntax and task review.
+
+--- QA review ---
+APPROVED
+--- end review ---
+
+[Supervisor] Workflow complete: approved.
+
+[Result] Status: approved
+[Result] Developer attempts: 1
