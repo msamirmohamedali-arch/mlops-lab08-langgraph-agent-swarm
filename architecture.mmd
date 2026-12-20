@@ -1,0 +1,13 @@
+flowchart TD
+    U[User programming task] --> S[Supervisor / deterministic router]
+    S -->|No code yet| D[Developer agent\nOllama coding model]
+    D -->|Draft + revision count| S
+    S -->|Draft ready| H{Human approval\nbefore QA}
+    H -->|Approved| Q[QA Engineer\nSyntax + independent review]
+    H -->|Declined| P[Paused checkpoint]
+    Q -->|Review status + feedback| S
+    S -->|Rejected and retries remain| D
+    S -->|Approved or retry limit reached| E([END])
+    S -. every transition .-> C[(SQLite checkpointer\nthread_id + state snapshots)]
+    D -. state .-> C
+    Q -. state .-> C
